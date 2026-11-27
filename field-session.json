@@ -1,0 +1,249 @@
+{
+  "inventory": {
+    "runs": {
+      "lot7": {
+        "devices": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "stock": "blue",
+        "version": 4,
+        "ids": [
+          "S71",
+          "S72",
+          "S73"
+        ]
+      }
+    },
+    "stock": {
+      "blue": {
+        "sheet": "vinyl"
+      },
+      "white": {
+        "sheet": "paper"
+      }
+    },
+    "blank": {
+      "X1": "blue",
+      "X2": "white",
+      "X3": "blue",
+      "X4": "blue",
+      "Y1": "blue",
+      "Y2": "blue"
+    }
+  },
+  "events": [
+    [
+      0,
+      "desk",
+      "print_request",
+      {
+        "run": "lot7",
+        "printer": "P",
+        "version": 4
+      }
+    ],
+    [
+      1,
+      "printer",
+      "adopted",
+      {
+        "printer": "P",
+        "boot": "b1",
+        "version": 4,
+        "stock": "blue",
+        "at": 1
+      }
+    ],
+    [
+      3,
+      "feed",
+      "printed",
+      {
+        "boot": "b1",
+        "step": 1,
+        "run": "lot7",
+        "blank_id": "X1",
+        "expected": "S71"
+      }
+    ],
+    [
+      4,
+      "feed",
+      "printed",
+      {
+        "boot": "b1",
+        "step": 2,
+        "run": "lot7",
+        "blank_id": "X2",
+        "expected": "S72"
+      }
+    ],
+    [
+      5,
+      "feed",
+      "printed",
+      {
+        "boot": "b1",
+        "step": 3,
+        "run": "lot7",
+        "blank_id": "X3",
+        "expected": "S73"
+      }
+    ],
+    [
+      6,
+      "reader-a",
+      "scan",
+      {
+        "blank_id": "X1",
+        "code": "S71",
+        "stock": "blue",
+        "observed": 6
+      }
+    ],
+    [
+      6,
+      "reader-b",
+      "scan",
+      {
+        "blank_id": "X1",
+        "code": "S71",
+        "stock": "blue",
+        "observed": 6
+      }
+    ],
+    [
+      7,
+      "reader-a",
+      "scan",
+      {
+        "blank_id": "X2",
+        "code": "S72",
+        "stock": "white",
+        "observed": 7
+      }
+    ],
+    [
+      8,
+      "reader-b",
+      "scan",
+      {
+        "blank_id": "X3",
+        "code": "S73",
+        "stock": "blue",
+        "observed": 8
+      }
+    ],
+    [
+      8,
+      "dispatch",
+      "claim",
+      {
+        "claim": "C1",
+        "device": "M1",
+        "code": "S71",
+        "blank_id": "X1"
+      }
+    ],
+    [
+      9,
+      "feed",
+      "disconnect",
+      {}
+    ],
+    [
+      11,
+      "desk",
+      "reprint",
+      {
+        "run": "lot7",
+        "ids": [
+          "S71",
+          "S72"
+        ],
+        "request": "RP7"
+      }
+    ],
+    [
+      11,
+      "feed",
+      "printed",
+      {
+        "boot": "b2",
+        "step": 2,
+        "run": "lot7",
+        "blank_id": "X3",
+        "expected": "S73"
+      }
+    ],
+    [
+      12,
+      "feed",
+      "printed",
+      {
+        "boot": "b2",
+        "step": 1,
+        "run": "lot7",
+        "blank_id": "Y2",
+        "expected": "S72"
+      }
+    ],
+    [
+      12,
+      "printer",
+      "adopted",
+      {
+        "printer": "P",
+        "boot": "b2",
+        "version": 4,
+        "stock": "blue",
+        "at": 11
+      }
+    ],
+    [
+      13,
+      "field",
+      "attached",
+      {
+        "claim": "C1",
+        "device": "M1",
+        "blank_id": "X1",
+        "at": 9
+      }
+    ],
+    [
+      13,
+      "reader-b",
+      "scan",
+      {
+        "blank_id": "Y2",
+        "code": "S72",
+        "stock": "blue",
+        "observed": 13
+      }
+    ],
+    [
+      14,
+      "field",
+      "returned",
+      {
+        "blank_id": "X2",
+        "reason": "未贴",
+        "at": 12
+      }
+    ],
+    [
+      16,
+      "desk",
+      "inspect",
+      {
+        "run": "lot7",
+        "reprints": [
+          "RP7"
+        ]
+      }
+    ]
+  ]
+}
